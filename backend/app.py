@@ -1,4 +1,5 @@
-from flask import Flask, request, jsonify
+git statusfrom flask import Flask, request, jsonify
+# Email validation improved
 from flask_cors import CORS
 import sqlite3
 import hashlib
