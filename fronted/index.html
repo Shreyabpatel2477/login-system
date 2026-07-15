@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Login System</title>
+
+    <style>
+
+        body {
+            font-family: Arial;
+            text-align: center;
+            margin-top: 100px;
+        }
+
+        input {
+            padding: 10px;
+            margin: 10px;
+            width: 250px;
+        }
+
+        button {
+            padding: 10px 30px;
+        }
+
+        #result {
+            margin-top: 20px;
+            font-weight: bold;
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<h2>User Login</h2>
+
+
+<input id="email" placeholder="Email">
+
+<br>
+
+
+<input id="username" placeholder="Username">
+
+<br>
+
+
+<input id="password" type="password" placeholder="Password">
+
+<br>
+
+
+<button onclick="login()">Login</button>
+
+
+<p id="result"></p>
+
+
+
+<script>
+
+
+function login(){
+
+
+    let email = document.getElementById("email").value;
+
+    let username = document.getElementById("username").value;
+
+    let password = document.getElementById("password").value;
+
+
+
+    fetch("http://127.0.0.1:5000/login",
+    {
+
+        method:"POST",
+
+        headers:{
+            "Content-Type":"application/json"
+        },
+
+
+        body: JSON.stringify({
+
+            email: email,
+
+            username: username,
+
+            password: password
+
+        })
+
+
+    })
+
+
+    .then(response => response.json())
+
+
+    .then(data => {
+
+
+        document.getElementById("result").innerHTML = data.message;
+
+
+    });
+
+
+}
+
+
+</script>
+
+
+</body>
+
+</html>
